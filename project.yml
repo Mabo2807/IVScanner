@@ -40,6 +40,13 @@ targets:
   IVScannerBroadcast:
     type: app-extension
     platform: iOS
+    # Die Bundle-ID der Extension MUSS die App-ID + Punkt als Praefix haben.
+    # XcodeGen wuerde sonst "de.maxborchers.IVScannerBroadcast" erzeugen (ohne
+    # Punkt) - das installiert iOS nicht, sobald die IDs umgeschrieben werden
+    # (Sideloadly): "Mismatched bundle IDs ... does not match required prefix".
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.maxborchers.IVScanner.Broadcast
     sources:
       - BroadcastExt
       - Shared
