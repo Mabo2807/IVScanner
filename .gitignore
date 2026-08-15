@@ -1,0 +1,21 @@
+# Von XcodeGen erzeugt – gehört nicht ins Repo
+IVScanner.xcodeproj/
+App/Info.plist
+BroadcastExt/Info.plist
+App/IVScanner.entitlements
+BroadcastExt/IVScannerBroadcast.entitlements
+
+# Build-Output
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Python
+__pycache__/
+*.pyc

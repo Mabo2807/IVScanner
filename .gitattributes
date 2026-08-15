@@ -1,0 +1,6 @@
+# Repo-Inhalt immer mit LF speichern – der Build läuft auf einem macOS-Runner.
+* text=auto eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.swift text eol=lf
+*.py   text eol=lf

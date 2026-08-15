@@ -1,0 +1,70 @@
+# IV-Scanner – XcodeGen-Konfiguration
+# 1) bundleIdPrefix und App Group unten auf deinen Namen ändern
+# 2) Dieselben Werte in Shared/AppConstants.swift eintragen
+# 3) `xcodegen generate` ausführen → IVScanner.xcodeproj entsteht
+
+name: IVScanner
+options:
+  bundleIdPrefix: de.maxborchers          # <-- ANGEPASST (muss weltweit einmalig sein)
+  deploymentTarget:
+    iOS: "17.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  IVScanner:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: IV-Scanner
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: App/IVScanner.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.de.maxborchers.ivscanner   # <-- ANGEPASST
+    dependencies:
+      - target: IVScannerBroadcast
+        embed: true
+
+  IVScannerBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - BroadcastExt
+      - Shared
+    info:
+      path: BroadcastExt/Info.plist
+      properties:
+        CFBundleDisplayName: IV-Scanner
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: BroadcastExt/IVScannerBroadcast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.de.maxborchers.ivscanner   # <-- ANGEPASST
+
+# XcodeGen erzeugt von sich aus KEIN Schema. Ohne dieses Schema findet
+# `xcodebuild -scheme IVScanner` im CI nichts ("scheme not found").
+schemes:
+  IVScanner:
+    build:
+      targets:
+        IVScanner: all
+    run:
+      config: Debug
+    archive:
+      config: Release
